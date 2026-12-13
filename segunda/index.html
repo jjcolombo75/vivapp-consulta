@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#05070a">
+<title>Viva · Segunda consulta a los profes</title>
+<!-- Vivapp · segunda consulta a los profes (13/12/2026). Fuente: tools/consulta-profes-2/ del repositorio privado. Texto: docs/de-gestion/2026-12-13-consulta-profes-piezas.md § 3 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05070a;--panel:#111620;--line:#263043;--txt:#eef2f8;--muted:#8f99ab;--cian:#07b0f2;--mag:#f400a0;--yel:#ffe94a;
+  --display:'Archivo','Arial Narrow',sans-serif;--body:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--txt);font-family:var(--body);font-size:16px;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+body{background:radial-gradient(85% 40% at 100% 0%,rgba(244,0,160,.30),rgba(244,0,160,0) 70%),radial-gradient(95% 45% at 0% 100%,rgba(7,176,242,.30),rgba(7,176,242,0) 70%),var(--bg);background-attachment:fixed}
+main{max-width:520px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(110px + env(safe-area-inset-bottom))}
+.marca{font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.marca b{color:var(--txt)}
+h1{font-family:var(--display);font-weight:800;font-stretch:75%;text-transform:uppercase;font-size:40px;line-height:.98;margin:0 0 14px;text-wrap:balance}
+h1 .c{color:var(--cian);text-shadow:0 0 14px rgba(7,176,242,.55)}
+h2{font-family:var(--display);font-weight:800;font-stretch:80%;font-size:21px;line-height:1.15;margin:0 0 10px;text-wrap:balance}
+p{line-height:1.45;margin:0 0 12px}
+.muted{color:var(--muted)}
+.lista{margin:6px 0 16px;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.lista li{display:flex;gap:12px;align-items:flex-start;line-height:1.4}
+.lista li b{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--cian);color:var(--cian);display:flex;align-items:center;justify-content:center;font-size:12px;margin-top:1px}
+.q{background:rgba(17,22,32,.88);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+.q .n{font-family:var(--display);font-weight:900;color:var(--mag);margin-right:6px}
+.q .ayuda{font-size:14px;color:var(--muted);margin:-4px 0 10px}
+.sub{font-weight:700;font-size:14px;color:var(--muted);margin:12px 0 8px;text-transform:uppercase;letter-spacing:.06em}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.op{appearance:none;border:1.5px solid var(--line);background:transparent;color:var(--txt);font:inherit;font-size:15px;line-height:1.2;padding:11px 14px;border-radius:12px;min-height:46px;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+.op[aria-pressed="true"]{border-color:var(--cian);background:rgba(7,176,242,.16);box-shadow:0 0 0 1px var(--cian) inset,0 0 14px rgba(7,176,242,.35)}
+.op[disabled]{opacity:.35}
+.ops.col{flex-direction:column}.ops.col .op{width:100%}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;color:var(--txt);background:#0a0e15;border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-top:8px}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus,.op:focus-visible,.btn:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+.barra{position:fixed;left:0;right:0;bottom:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(5,7,10,0),rgba(5,7,10,.94) 30%);display:flex;justify-content:center}
+.barra .in{width:100%;max-width:520px;display:flex;gap:10px;align-items:center}
+.btn{appearance:none;border:none;font:inherit;font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:.04em;text-transform:uppercase;min-height:54px;padding:0 20px;border-radius:14px;background:var(--cian);color:#06090d;cursor:pointer;flex:1;box-shadow:0 0 18px rgba(7,176,242,.45)}
+.btn.sec{background:transparent;color:var(--txt);border:1.5px solid var(--line);box-shadow:none;flex:none}
+.btn[disabled]{opacity:.4;box-shadow:none}
+.prog{height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin:0 0 18px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--cian),var(--mag));transition:width .25s}
+.fn{font-family:var(--display);font-weight:700;font-stretch:85%;font-size:26px;line-height:1.15;margin:4px 0 20px;text-wrap:pretty}
+.cnt{font-family:var(--display);font-weight:900;font-size:14px;letter-spacing:.12em;color:var(--mag)}
+.saltar{background:none;border:none;color:var(--muted);font:inherit;font-size:15px;text-decoration:underline;padding:12px 4px;cursor:pointer}
+.elegir .op{display:flex;gap:10px;align-items:flex-start}
+.elegir .op .k{flex:none;font-family:var(--display);font-weight:900;color:var(--muted);min-width:20px}
+.elegir .op.otro{opacity:.35}
+.tope{font-size:14px;color:var(--yel);min-height:20px;margin:6px 0 0}
+.aviso{border-left:3px solid var(--yel);padding:4px 0 4px 12px;color:var(--txt);font-size:15px}
+.fin{text-align:left;padding-top:10vh}
+.oculto{display:none!important}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"><p class="marca"><b>Viva Fit House</b> · la app de los profes</p><p class="muted">Cargando…</p></main>
+<div class="barra oculto" id="barra"><div class="in"><button class="btn sec" id="atras" type="button">Atrás</button><button class="btn" id="seguir" type="button">Seguir</button></div></div>
+<noscript><p style="padding:20px">Esta consulta necesita JavaScript.</p></noscript>
+<script>
+'use strict';
+// ── Configuración ──
+const URL_SCRIPT = '';          // la URL de la app web del Apps Script (termina en /exec). Vacía: solo anda ?demo
+const CIERRA = '';              // ej. '20/12' · se muestra al entrar (el cierre de verdad lo controla la planilla)
+const BORRA = '';               // ej. '19/1' · fecha en que se borran las respuestas (30 días después del cierre)
+const VERSION = 'c2-1';         // no cambiar mientras está abierta: borraría lo que un profe dejó a medias
+const SEDES = ['Alberdi','Costanera','López y Planes','Posadas','Santa Ana','Sarmiento'];
+
+// ── Preguntas: docs/de-gestion/2026-12-13-consulta-profes-piezas.md § 3 ──
+const SERIES = ['Series fijas (por ejemplo 3 × 12)','Rango de repeticiones (por ejemplo de 8 a 12)','Pirámide (sube o baja el peso de una serie a otra)',
+  'Drop set (bajás el peso sin descansar)','Superserie o triserie (dos o tres ejercicios seguidos)','Circuito por vueltas','Al fallo o "las que salgan"',
+  'Rest-pause (pausa corta y seguís)','Por esfuerzo: "dejá 2 en reserva" (RIR) o del 1 al 10 (RPE)','Tempo marcado (por ejemplo, bajar en 3 segundos)'];
+const PASOS = [];
+const P = (n, t, partes, ayuda) => PASOS.push({n, t, partes, ayuda});
+P(1, 'Cuando entra alguien que nunca entrenó, ¿cuánto tiempo le dedicás en su primera visita?', [{id:'p1_tiempo_nuevo', tipo:'uno',
+  ops:['Menos de 5 minutos','De 5 a 15 minutos','De 15 a 30 minutos','Más de 30 minutos','No me toca recibir a los nuevos']}]);
+P(2, 'En sus primeras visitas, ¿le ponés vos el peso máquina por máquina?', [{id:'p2_carga_nuevo', tipo:'uno', ops:['Siempre','La mayoría de las veces','A veces','Casi nunca']}]);
+SERIES.forEach((s, i) => PASOS.push({n:3, serie:i, t:s, partes:[
+  {id:'s' + (i + 1) + '_dio', sub:'¿La diste en las últimas dos semanas?', tipo:'uno', ops:['Sí','No']},
+  {id:'s' + (i + 1) + '_nuevo', sub:'¿Se la darías a alguien que arrancó hace dos semanas, o a un menor de 18?', tipo:'uno', ops:['Sí','No','Depende']}]}));
+P(4, 'A un alumno que viene bien, ¿cada cuánto le subís el peso, en general?', [{id:'p4_cada_cuanto', tipo:'uno',
+  ops:['Cada semana','Cada dos semanas','Cada tres o cuatro semanas','Cuando lo veo listo, sin calendario','Lo decide él','Depende tanto del alumno que no hay un "en general"']}]);
+P(5, '¿Cómo te das cuenta de que le toca subir?', [{id:'p5_como_sabe', tipo:'varios', max:2,
+  ops:['Completó todas las series con las repeticiones que le puse','Lo veo en la sala','Me lo dice él','Pasaron las semanas que yo había previsto','Miro lo que anotó','Otra'],
+  otro:{op:'Otra', id:'p5_otra', ph:'¿Cuál?'}}], 'Hasta dos.');
+P(6, 'De tus alumnos, ¿cuántos cambian la rutina por su cuenta (otro ejercicio, otro peso, más o menos series)?', [{id:'p6_cuantos_cambian', tipo:'uno', ops:['Ninguno','Pocos','Bastantes','Casi todos','No sé']}]);
+P(7, 'Cuando un alumno que entrena hace años cambia algo de su rutina por su cuenta, ¿qué preferís?', [{id:'p7_prefiere', tipo:'uno',
+  ops:['No enterarme','Enterarme; con verlo me alcanza','Enterarme y aprobarlo o no','Depende de qué cambie']}]);
+P(8, 'Si la máquina está ocupada, ¿qué preferís que haga el alumno?', [{id:'p8_ocupada', tipo:'uno',
+  ops:['Que la cambie por cualquiera que trabaje el mismo músculo','Que elija entre los reemplazos que yo le dejé','Que espere o me pregunte','Depende del alumno']}]);
+P(9, 'En un turno, fuera de atender la sala, ¿cuánto tiempo te queda para la tablet?', [{id:'p9_tablet', tipo:'uno',
+  ops:['Nada','Menos de 15 minutos','De 15 a 30 minutos','De 30 minutos a una hora','Más de una hora']}]);
+P(10, 'Si alguien se descompone en la sala, ¿sabés qué hacer y a quién llamar?', [{id:'p10_emergencia', tipo:'uno',
+  ops:['Sí, hay un protocolo y lo conozco','Hay algo, pero no lo tengo claro','No hay nada definido','No sé']}]);
+P(11, '¿Qué es lo que la app no te tendría que pedir nunca?', [{id:'abierta', tipo:'texto'}], 'Opcional.');
+const TOTAL = 11;
+const SIN_SOCIOS = 'Sin nombres de alumnos, por favor.';
+
+// ── Estado ──
+const qs = new URLSearchParams(location.search);
+const DEMO = qs.has('demo');
+const KB = 'vivapp-consulta-2' + (DEMO ? ':demo' : '');
+const guardado = (() => { try { return JSON.parse(localStorage.getItem(KB) || 'null'); } catch (e) { return null; } })();
+const st = guardado && guardado.version === VERSION ? guardado : {version: VERSION, paso: 'intro', i: 0, r: {}, vol: {nombre:'', contacto:''}};
+const app = document.getElementById('app'), barra = document.getElementById('barra');
+const bAtras = document.getElementById('atras'), bSeguir = document.getElementById('seguir');
+function guardar() { try { localStorage.setItem(KB, JSON.stringify(st)); } catch (e) {} }
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+const CAB = () => `<p class="marca"><b>Viva Fit House</b> · la app de los profes${DEMO ? ' · muestra' : ''}</p>`;
+
+// ── Servidor (o simulado en ?demo: no guarda nada) ──
+async function llamar(cuerpo) {
+  if (DEMO) { window.__ultimoEnvio = cuerpo; return new Promise(ok => setTimeout(() => ok({ok:true}), 250)); }
+  if (!URL_SCRIPT) return {ok:false, error:'config'};
+  try {
+    const r = await fetch(URL_SCRIPT, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(cuerpo), redirect:'follow'});
+    return await r.json();
+  } catch (e) { return {ok:false, error:'red'}; }
+}
+const ERRORES = {
+  cerrada: ['La consulta ya cerró', 'Gracias igual. Si querés contar algo, escribile a Juanjo.'],
+  ya: ['Ya contestaste desde este teléfono', 'Gracias. Se contesta una sola vez por profe.'],
+  red: ['No hay conexión', 'Tus respuestas quedaron guardadas en este teléfono. Probá de nuevo cuando tengas señal.'],
+  config: ['La consulta todavía no está lista', 'Escribile a Juanjo.'],
+  ocupado: ['Hay mucha gente contestando', 'Esperá unos segundos y probá de nuevo. Tus respuestas siguen acá.'],
+  interno: ['Algo falló de nuestro lado', 'Tus respuestas quedaron guardadas en este teléfono. Probá de nuevo en un rato o escribile a Juanjo.'],
+};
+function pantallaError(cod) {
+  const [t, d] = ERRORES[cod] || ERRORES.interno;
+  app.innerHTML = CAB() + `<div class="fin"><h1>${esc(t)}</h1><p>${esc(d)}</p></div>`;
+  barra.classList.add('oculto');
+}
+function barraCon(atras, texto, seguir, habilitado = true) {
+  barra.classList.remove('oculto');
+  bAtras.classList.toggle('oculto', !atras); bAtras.onclick = atras;
+  bSeguir.textContent = texto; bSeguir.onclick = seguir; bSeguir.disabled = !habilitado;
+}
+function ir(paso) { st.paso = paso; guardar(); pintar(); window.scrollTo(0, 0); }
+
+// ── Pantallas ──
+function intro() {
+  app.innerHTML = CAB() + `
+    <h1>Segunda <span class="c">consulta</span></h1>
+    <p>En noviembre nos contaron cómo trabajan, y la app de los profes cambió por eso. Ahora hay cosas que decidimos sin ustedes y queremos saber cómo las hacen de verdad.</p>
+    <ul class="lista">
+      <li><b>1</b><span><strong>10 preguntas, unos 5 minutos.</strong> Casi todas con un toque.</span></li>
+      <li><b>2</b><span><strong>Lo que hacés hoy,</strong> no lo que habría que hacer.</span></li>
+      <li><b>3</b><span><strong>Quién la lee.</strong> Juanjo. A Viva le llega solo el resumen, sin nombres.</span></li>
+      <li><b>4</b><span><strong>Se borra.</strong> ${BORRA ? 'Las respuestas se borran el ' + esc(BORRA) + '.' : 'Las respuestas se borran 30 días después del cierre.'}</span></li>
+    </ul>
+    ${DEMO ? '<p class="aviso">Esta es la versión de muestra: se recorre entera, pero no guarda nada.</p>' : ''}
+    ${CIERRA ? `<p class="muted">Abierta hasta el ${esc(CIERRA)}.</p>` : ''}`;
+  barraCon(null, 'Empezar', () => { st.i = 0; ir('preg'); });
+}
+
+function botonesOps(parte, valor) {
+  const sel = parte.tipo === 'uno' ? [valor].filter(Boolean) : (valor || []);
+  const lleno = parte.max && sel.length >= parte.max;
+  return `<div class="ops col" role="group">` + parte.ops.map(o => {
+    const on = sel.includes(o);
+    return `<button type="button" class="op" data-id="${parte.id}" data-op="${esc(o)}" aria-pressed="${on}" ${!on && lleno ? 'disabled' : ''}>${esc(o)}</button>`;
+  }).join('') + '</div>';
+}
+function completo(paso) { return paso.partes.every(p => p.tipo === 'texto' || p.tipo === 'varios' || st.r[p.id]); }
+
+function pregunta() {
+  const paso = PASOS[st.i], r = st.r;
+  const pct = 4 + Math.round(86 * st.i / PASOS.length);
+  let cab;
+  if (paso.serie !== undefined) cab = `<p class="cnt">PREGUNTA 3 DE 10 · TIPO ${paso.serie + 1} DE ${SERIES.length}</p><p class="fn">${esc(paso.t)}</p>`;
+  else if (paso.n === TOTAL) cab = `<p class="cnt">PARA TERMINAR</p><h2>${esc(paso.t)}</h2>`;
+  else cab = `<p class="cnt">PREGUNTA ${paso.n} DE 10</p><h2>${esc(paso.t)}</h2>`;
+  let html = CAB() + `<div class="prog"><i style="width:${pct}%"></i></div>` + cab + (paso.ayuda ? `<p class="ayuda muted">${esc(paso.ayuda)}</p>` : '') + '<section class="q">';
+  paso.partes.forEach((p, k) => {
+    if (p.sub) html += `<p class="sub"${k === 0 ? ' style="margin-top:0"' : ''}>${esc(p.sub)}</p>`;
+    if (p.tipo === 'texto') html += `<textarea data-txt="${p.id}" maxlength="400" placeholder="${SIN_SOCIOS} Si no hay nada, dejalo vacío." aria-label="${esc(paso.t)}">${esc(r[p.id] || '')}</textarea>`;
+    else {
+      html += botonesOps(p, r[p.id]);
+      if (p.otro) {
+        const ver = (r[p.id] || []).includes(p.otro.op);
+        html += `<input type="text" data-txt="${p.otro.id}" maxlength="80" placeholder="${esc(p.otro.ph)}" class="${ver ? '' : 'oculto'}" value="${esc(r[p.otro.id] || '')}">`;
+      }
+    }
+  });
+  html += '</section>';
+  if (paso.n !== TOTAL) html += `<button type="button" class="saltar" id="saltar">Prefiero no contestar esta</button>`;
+  app.innerHTML = html;
+  const avanzar = () => { if (st.i < PASOS.length - 1) { st.i++; guardar(); pregunta(); window.scrollTo(0, 0); } else ir('cierre'); };
+  app.querySelectorAll('.op').forEach(b => b.onclick = () => {
+    const id = b.dataset.id, o = b.dataset.op, parte = paso.partes.find(p => p.id === id);
+    if (parte.tipo === 'uno') r[id] = r[id] === o ? '' : o;
+    else { const a = r[id] || []; r[id] = a.includes(o) ? a.filter(x => x !== o) : a.concat(o); }
+    guardar();
+    const y = window.scrollY; pregunta(); window.scrollTo(0, y);
+    if (parte.tipo === 'uno' && r[id] && completo(paso)) setTimeout(avanzar, 300);
+  });
+  app.querySelectorAll('[data-txt]').forEach(t => t.oninput = () => { r[t.dataset.txt] = t.value; guardar(); });
+  const s = document.getElementById('saltar'); if (s) s.onclick = avanzar;
+  barraCon(() => { if (st.i > 0) { st.i--; guardar(); pregunta(); window.scrollTo(0, 0); } else ir('intro'); }, 'Seguir', avanzar);
+}
+
+function cierre() {
+  const r = st.r, v = st.vol;
+  const grupo = (id, ops) => `<div class="ops" role="group">` + ops.map(o => `<button type="button" class="op" data-id="${id}" data-op="${esc(o)}" aria-pressed="${r[id] === o}">${esc(o)}</button>`).join('') + '</div>';
+  app.innerHTML = CAB() + `<div class="prog"><i style="width:94%"></i></div><p class="cnt">ÚLTIMO PASO</p><h1>Antes de enviar</h1>
+    <section class="q"><h2>Tu sede</h2>${grupo('sede', SEDES)}</section>
+    <section class="q"><h2>¿Qué hacés en Viva?</h2>${grupo('rol', ['Sala', 'Personalizados', 'Las dos cosas'])}</section>
+    <section class="q"><h2>¿Charlarías media hora con Juanjo sobre esto?</h2>${grupo('charla', ['Sí', 'No'])}
+      <div class="${r.charla === 'Sí' ? '' : 'oculto'}" id="vol"><p class="ayuda" style="margin-top:12px">Tu nombre y cómo te escribo. Se guardan aparte de tus respuestas y se borran cuando terminan las charlas.</p>
+      <input type="text" data-vol="nombre" maxlength="80" placeholder="Tu nombre" value="${esc(v.nombre)}" autocomplete="name">
+      <input type="text" data-vol="contacto" maxlength="80" placeholder="Teléfono o Instagram" value="${esc(v.contacto)}"></div></section>
+    <p class="muted" style="font-size:14px">Las respuestas las lee Juanjo. A Viva le llega solo el resumen, sin nombres. Al enviar ya no se puede cambiar.</p>
+    <p class="aviso oculto" id="err"></p>`;
+  app.querySelectorAll('.op').forEach(b => b.onclick = () => {
+    const id = b.dataset.id; r[id] = r[id] === b.dataset.op ? '' : b.dataset.op; guardar();
+    const y = window.scrollY; cierre(); window.scrollTo(0, y);
+  });
+  app.querySelectorAll('[data-vol]').forEach(t => t.oninput = () => { v[t.dataset.vol] = t.value; guardar(); });
+  barraCon(() => { st.i = PASOS.length - 1; ir('preg'); }, 'Enviar', enviar, !!r.sede);
+}
+
+function armar() {
+  const o = {};
+  PASOS.forEach(paso => paso.partes.forEach(p => {
+    const v = st.r[p.id];
+    o[p.id] = v || (p.tipo === 'varios' ? [] : '');
+    if (p.otro) o[p.otro.id] = (v || []).includes(p.otro.op) ? (st.r[p.otro.id] || '') : '';
+  }));
+  o.rol = st.r.rol || ''; o.charla = st.r.charla || '';
+  return o;
+}
+
+async function enviar() {
+  bSeguir.disabled = true; bSeguir.textContent = 'Enviando…';
+  const quiere = st.r.charla === 'Sí' && st.vol.nombre.trim();
+  const res = await llamar({accion:'enviar', version:VERSION, sede: st.r.sede || '', respuestas: armar(),
+    voluntario: quiere ? {nombre: st.vol.nombre.trim(), contacto: st.vol.contacto.trim()} : null});
+  if (res.ok) {
+    try { if (!DEMO) localStorage.setItem(KB + ':enviado', '1'); localStorage.removeItem(KB); } catch (e) {}
+    return final();
+  }
+  if (res.error === 'cerrada') return pantallaError('cerrada');
+  const [t, d] = ERRORES[res.error] || ERRORES.interno;
+  const e = document.getElementById('err'); e.textContent = t + '. ' + d; e.classList.remove('oculto');
+  bSeguir.disabled = false; bSeguir.textContent = 'Probar de nuevo';
+}
+
+function final() {
+  app.innerHTML = CAB() + `<div class="fin"><h1>Listo, <span class="c">gracias.</span></h1>
+    <p>${DEMO ? 'Esto era la muestra: no se guardó nada.' : 'Tus respuestas llegaron. En unos días les cuento qué salió.'}</p>
+    <p class="muted">Ya podés cerrar esta página.</p></div>`;
+  barra.classList.add('oculto');
+}
+
+function pintar() { ({intro, preg: pregunta, cierre}[st.paso] || intro)(); }
+try { if (!DEMO && localStorage.getItem(KB + ':enviado')) pantallaError('ya'); else pintar(); } catch (e) { pintar(); }
+</script>
+</body>
+</html>
