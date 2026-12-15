@@ -103,7 +103,7 @@ const SIN_SOCIOS = 'Sin nombres de alumnos, por favor.';
 
 // ── Estado ──
 const qs = new URLSearchParams(location.search);
-const DEMO = qs.has('demo');
+const DEMO = qs.has('muestra'); // 15/12: el enlace con ?demo se mandó a los profes; ahora ?demo es la encuesta de verdad y la muestra es ?muestra
 const KB = 'vivapp-consulta-2' + (DEMO ? ':demo' : '');
 const guardado = (() => { try { return JSON.parse(localStorage.getItem(KB) || 'null'); } catch (e) { return null; } })();
 const st = guardado && guardado.version === VERSION ? guardado : {version: VERSION, paso: 'intro', i: 0, r: {}, vol: {nombre:'', contacto:''}};
@@ -126,7 +126,7 @@ const ERRORES = {
   cerrada: ['La consulta ya cerró', 'Gracias igual. Si querés contar algo, escribile a Juanjo.'],
   ya: ['Ya contestaste desde este teléfono', 'Gracias. Se contesta una sola vez por profe.'],
   red: ['No hay conexión', 'Tus respuestas quedaron guardadas en este teléfono. Probá de nuevo cuando tengas señal.'],
-  config: ['La consulta todavía no está lista', 'Escribile a Juanjo.'],
+  config: ['Todavía no se puede enviar', 'Tus respuestas quedaron guardadas en este teléfono. Volvé a abrir este mismo enlace en un rato y tocá Enviar.'],
   ocupado: ['Hay mucha gente contestando', 'Esperá unos segundos y probá de nuevo. Tus respuestas siguen acá.'],
   interno: ['Algo falló de nuestro lado', 'Tus respuestas quedaron guardadas en este teléfono. Probá de nuevo en un rato o escribile a Juanjo.'],
 };
